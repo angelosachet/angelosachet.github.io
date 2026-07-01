@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Angelo Sachet — Backend · Fullstack · Infra</title>
+<meta name="description" content="Angelo Sachet — engenheiro de software. Backend, fullstack e infra. Node.js, PostgreSQL, Docker, IA aplicada." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Fira+Code:wght@300;400;500;600&family=Geist:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="portfolio-v2.css" />
+</head>
+<body>
+
+<div class="cursor-ring" id="cursor-ring"></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<!-- progress rail -->
+<nav class="rail" aria-label="sections">
+  <a href="#top" data-sect="top" class="active">00 · início</a>
+  <div class="rail-line"></div>
+  <a href="#about" data-sect="about" data-i18n-rail>01 · sobre</a>
+  <div class="rail-line"></div>
+  <a href="#stack" data-sect="stack">02 · stack</a>
+  <div class="rail-line"></div>
+  <a href="#work" data-sect="work">03 · trabalho</a>
+  <div class="rail-line"></div>
+  <a href="#contact" data-sect="contact">04 · contato</a>
+</nav>
+
+<!-- chrome -->
+<header class="chrome">
+  <a class="brand mono" href="#top">
+    <span class="dot"></span>
+    <span>angelo.sachet</span>
+  </a>
+  <div class="right">
+    <button class="toggle mono" id="lang-toggle" type="button"><span id="lang-label">PT → EN</span></button>
+    <button class="toggle mono" id="theme-toggle" type="button" title="Toggle theme"><span id="theme-label">DARK</span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" data-screen-label="Hero">
+  <div class="hero-left">
+    <span class="status-chip"><span class="led"></span><span data-i18n="status_chip">aberto a propostas</span></span>
+    <h1>
+      <span data-i18n="hero_l1">Sistemas que</span><br/>
+      <span class="stroke" data-i18n="hero_l2">não caem,</span><br/>
+      <em data-i18n="hero_l3">APIs que escalam.</em>
+    </h1>
+    <p class="sub" data-i18n="hero_sub">
+      Backend, fullstack e infra. Construo plataformas SaaS reais — do esquema do banco ao deploy em produção, passando por IA, WhatsApp Business e Open Banking.
+    </p>
+    <div class="readouts">
+      <div class="ro"><span class="k" data-i18n="ro1k">uptime</span><span class="v" data-i18n="ro1v">4+ anos em produção</span></div>
+      <div class="ro"><span class="k" data-i18n="ro2k">base</span><span class="v" data-i18n="ro2v">Brasil · UTC−3 · remoto</span></div>
+      <div class="ro"><span class="k" data-i18n="ro3k">status</span><span class="v" data-i18n="ro3v"><span class="ok">●</span> disponível</span></div>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href="#work"><span data-i18n="cta_work">Ver trabalho</span><span class="arrow">→</span></a>
+      <a class="btn ghost" href="https://github.com/angelosachet" target="_blank" rel="noopener"><span>GitHub</span><span class="arrow">↗</span></a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="orb-wrap" id="orb-wrap">
+      <canvas id="orb-canvas"></canvas>
+      <div id="orb-chips"></div>
+      <div class="orb-hub" id="orb-hub"><span>AS</span></div>
+      <div class="orb-hint mono">drag · hover</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue mono">SCROLL</div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="track" id="ticker-track"></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" data-screen-label="Sobre">
+  <div class="container">
+    <div class="sect-head">
+      <div>
+        <span class="label mono">01 / sobre</span>
+        <h2 data-i18n="about_h2">Backend é onde a<br/><em>verdade</em> mora.</h2>
+      </div>
+      <div class="aside" data-i18n="about_aside">// quatro anos em produção<br/>// fintech · mobilidade · saas · ia<br/>// full cycle quando precisa</div>
+    </div>
+
+    <div class="about-grid">
+      <p class="lead" data-i18n="about_lead">
+        Eu construo o que sustenta o produto: <em>arquitetura, dados, integrações, observabilidade.</em> Quando o front pede, fecho o ciclo. Quando o servidor pede, abro o terminal.
+      </p>
+      <div class="facts">
+        <div class="fact"><div class="k" data-i18n="k_focus">foco</div><div class="v" data-i18n="fact_focus">Backend & Infra · <b>Node, Express, PostgreSQL, Docker</b></div></div>
+        <div class="fact"><div class="k" data-i18n="k_also">também</div><div class="v" data-i18n="fact_also">React, Vue, AngularJS, Ionic — fullstack quando o time precisa</div></div>
+        <div class="fact"><div class="k" data-i18n="k_domains">domínios</div><div class="v" data-i18n="fact_domains"><b>Fintech</b>, mobilidade, SaaS, IA aplicada, automação</div></div>
+        <div class="fact"><div class="k" data-i18n="k_mode">modo</div><div class="v" data-i18n="fact_mode">CLT · PJ · Freelance — remoto preferido</div></div>
+      </div>
+    </div>
+
+    <div class="term" role="img" aria-label="terminal">
+      <div class="term-bar">
+        <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+        <span class="title">angelo@prod: ~</span>
+      </div>
+      <div class="term-body" id="term-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section id="stack" data-screen-label="Stack">
+  <div class="container stack-wrap">
+    <div class="sect-head">
+      <div>
+        <span class="label mono">02 / stack</span>
+        <h2 data-i18n="stack_h2">Ferramentas que uso<br/><em>de verdade.</em></h2>
+      </div>
+      <div class="aside" data-i18n="stack_aside">// lista curada: só o que está em produção<br/>// em algum projeto meu agora</div>
+    </div>
+
+    <div class="stack-cats">
+      <div class="stack-cat">
+        <h4><span class="idx">01</span><span data-i18n="cat_backend">Backend & Infra</span></h4>
+        <ul class="stack-list" id="stack-backend"></ul>
+        <div class="stack-note" data-i18n="note_backend">em produção na <b>Fastalk</b> e <b>Pro Racing</b></div>
+      </div>
+      <div class="stack-cat">
+        <h4><span class="idx">02</span><span data-i18n="cat_front">Fullstack</span></h4>
+        <ul class="stack-list" id="stack-front"></ul>
+        <div class="stack-note" data-i18n="note_front">UIs de SaaS, carteira digital e apps híbridos</div>
+      </div>
+      <div class="stack-cat">
+        <h4><span class="idx">03</span><span data-i18n="cat_lang">Linguagens</span></h4>
+        <ul class="stack-list" id="stack-lang"></ul>
+        <div class="stack-note" data-i18n="note_lang">JS/TS no dia a dia · PHP em legado vivo</div>
+      </div>
+      <div class="stack-cat">
+        <h4><span class="idx">04</span><span data-i18n="cat_tools">Ferramentas</span></h4>
+        <ul class="stack-list" id="stack-tools"></ul>
+        <div class="stack-note" data-i18n="note_tools">CI/CD com GitHub Actions · deploy em VPS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work" data-screen-label="Experiência">
+  <div class="container timeline">
+    <div class="sect-head">
+      <div>
+        <span class="label mono">03 / experiência</span>
+        <h2 data-i18n="exp_h2">Onde estive<br/><em>construindo coisas.</em></h2>
+      </div>
+      <div class="aside" data-i18n="exp_aside">// 4 empresas · dezenas de releases<br/>// zero deploy na sexta sem rollback</div>
+    </div>
+    <div class="roles" id="roles"></div>
+  </div>
+</section>
+
+<!-- ================= FEATURED ================= -->
+<section data-screen-label="Featured">
+  <div class="container featured">
+    <div class="featured-card">
+      <span class="tag">featured · case study</span>
+      <h3 data-i18n="feat_title">Fastalk — WhatsApp como canal <em>profissional</em>, com IA.</h3>
+      <p data-i18n="feat_p">
+        SaaS multi-tenant que transforma o WhatsApp em canal completo de vendas e suporte: filas, distribuição automática, campanhas, relatórios — e um motor de IA chamado <b>EVA</b> que faz triagem inteligente de leads via OpenAI.
+      </p>
+
+      <div class="flow" aria-label="architecture flow">
+        <div class="fnode">
+          <span class="fic" data-icon="whatsapp"></span>
+          <span class="fname" data-i18n="flow1n">WhatsApp</span>
+          <span class="fdesc" data-i18n="flow1d">entrada</span>
+        </div>
+        <div class="flink"></div>
+        <div class="fnode">
+          <span class="fic" data-icon="openai"></span>
+          <span class="fname" data-i18n="flow2n">EVA · IA</span>
+          <span class="fdesc" data-i18n="flow2d">triagem gpt</span>
+        </div>
+        <div class="flink"></div>
+        <div class="fnode">
+          <span class="fic" data-icon="redis"></span>
+          <span class="fname" data-i18n="flow3n">Filas</span>
+          <span class="fdesc" data-i18n="flow3d">distribuição</span>
+        </div>
+        <div class="flink"></div>
+        <div class="fnode">
+          <span class="fic" data-icon="github"></span>
+          <span class="fname" data-i18n="flow4n">Time</span>
+          <span class="fdesc" data-i18n="flow4d">atendimento</span>
+        </div>
+      </div>
+
+      <div class="featured-grid">
+        <ul class="featured-bullets">
+          <li data-i18n="fb1"><b>Multi-tenancy</b> — isolamento por cliente, billing e operação 24/7 em produção.</li>
+          <li data-i18n="fb2"><b>Motor EVA</b> — GPT triando leads, classificando intenção e roteando filas.</li>
+          <li data-i18n="fb3"><b>Integrações</b> — WhatsApp Business API, n8n, webhooks, OpenAI.</li>
+          <li data-i18n="fb4"><b>CI/CD</b> — GitHub Actions + Docker + VPS, deploys idempotentes.</li>
+        </ul>
+        <div class="featured-meta">
+          <div class="roleline" data-i18n="feat_role">papel · arquitetura, backend, infra, full cycle</div>
+          <div class="featured-stack">
+            <span>Node.js</span><span>Express</span><span>React</span>
+            <span>PostgreSQL</span><span>Supabase</span><span>Docker</span>
+            <span>GitHub Actions</span><span>OpenAI API</span><span>WhatsApp API</span><span>n8n</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GITHUB ================= -->
+<section data-screen-label="GitHub">
+  <div class="container gh-section">
+    <div class="sect-head">
+      <div>
+        <span class="label mono">04 / github</span>
+        <h2 data-i18n="gh_h2">Em código, medido<br/>em <em>commits.</em></h2>
+      </div>
+      <div class="aside" data-i18n="gh_aside">// números do perfil público<br/>// github.com/angelosachet</div>
+    </div>
+
+    <div class="gh-grid">
+      <div class="gh-cell">
+        <div class="k" data-i18n="gh_k1">repositórios</div>
+        <div class="v"><span class="counter" id="gh-repos" data-target="38">0</span><sup>+</sup></div>
+        <div class="src" data-live data-i18n="gh_static">estático</div>
+      </div>
+      <div class="gh-cell">
+        <div class="k" data-i18n="gh_k2">linguagens</div>
+        <div class="v"><span class="counter" id="gh-langs" data-target="6">0</span></div>
+        <div class="src" data-live data-i18n="gh_static">estático</div>
+      </div>
+      <div class="gh-cell">
+        <div class="k" data-i18n="gh_k3">anos em produção</div>
+        <div class="v"><span class="counter" data-target="4">0</span><sup>+</sup></div>
+        <div class="src">since nov/2021</div>
+      </div>
+      <div class="gh-cell">
+        <div class="k" data-i18n="gh_k4">stack principal</div>
+        <div class="v" style="font-size: clamp(22px, 2.2vw, 30px); margin-top: 22px; font-weight: 350;">Node · PG<br/>Docker</div>
+        <div class="src">production-grade</div>
+      </div>
+    </div>
+
+    <div class="dotfield" id="dotfield" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" data-screen-label="Contato">
+  <div class="container cta">
+    <span class="label mono" data-i18n="cta_label">05 / contato</span>
+    <h2 data-i18n="cta_h2">Vamos <em>construir</em> algo?</h2>
+    <div class="email-row">
+      <a class="email" href="mailto:sachetangelo@gmail.com">sachetangelo@gmail.com</a>
+      <button class="copy-btn mono" id="copy-email" type="button" data-i18n="cta_copy">copiar</button>
+    </div>
+    <div class="links">
+      <a class="btn ghost" href="https://github.com/angelosachet" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+      <a class="btn ghost" href="https://github.com/angelosachet?tab=repositories" target="_blank" rel="noopener"><span data-i18n="cta_repos">Repositórios</span> <span class="arrow">↗</span></a>
+      <a class="btn primary" href="mailto:sachetangelo@gmail.com"><span data-i18n="cta_email_btn">Mandar email</span> <span class="arrow">→</span></a>
+    </div>
+    <div class="clock" data-i18n="clock">horário local · <b id="clock-time">--:--</b> BRT — costumo responder em &lt;24h</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>© 2026 Angelo Sachet · <span data-i18n="footer_made">projetado e construído à mão — HTML, CSS, JS</span></div>
+  <div>v2.0 · <span class="ok">●</span> built in Brazil</div>
+</footer>
+
+<script src="portfolio-v2-icons.js"></script>
+<script>
+  // inject flow icons (needs PF_ICONS)
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-icon]').forEach(el => {
+      el.innerHTML = (window.PF_ICONS || {})[el.dataset.icon] || '';
+    });
+  });
+</script>
+<script src="portfolio-v2.js"></script>
+</body>
+</html>

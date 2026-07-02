@@ -169,7 +169,7 @@
 <section data-screen-label="Featured">
   <div class="container featured">
     <div class="featured-card">
-      <span class="tag">featured · case study</span>
+      <span class="tag" data-i18n="feat_tag">case 01 · saas em produção</span>
       <h3 data-i18n="feat_title">Fastalk — WhatsApp como canal <em>profissional</em>, com IA.</h3>
       <p data-i18n="feat_p">
         SaaS multi-tenant que transforma o WhatsApp em canal completo de vendas e suporte: filas, distribuição automática, campanhas, relatórios — e um motor de IA chamado <b>EVA</b> que faz triagem inteligente de leads via OpenAI.
@@ -214,6 +214,71 @@
             <span>Node.js</span><span>Express</span><span>React</span>
             <span>PostgreSQL</span><span>Supabase</span><span>Docker</span>
             <span>GitHub Actions</span><span>OpenAI API</span><span>WhatsApp API</span><span>n8n</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-card">
+      <span class="tag" data-i18n="feat2_tag">case 02 · erp sob medida</span>
+      <h3 data-i18n="feat2_title">Fastalk CRM — de CRM genérico a <em>ERP brasileiro</em> sob medida.</h3>
+      <p data-i18n="feat2_p">
+        Um Perfex CRM (PHP/CodeIgniter + MySQL) transformado em ERP completo — do orçamento à entrega, passando por compras, produção, estoque e fiscal — sem o custo e a rigidez de um ERP de mercado.
+      </p>
+
+      <div class="flow" aria-label="purchasing flow">
+        <div class="fnode">
+          <span class="fnum mono">01</span>
+          <span class="fname" data-i18n="c2f1n">Requisição</span>
+          <span class="fdesc" data-i18n="c2f1d">necessidade</span>
+        </div>
+        <div class="flink"></div>
+        <div class="fnode">
+          <span class="fnum mono">02</span>
+          <span class="fname" data-i18n="c2f2n">Cotação</span>
+          <span class="fdesc" data-i18n="c2f2d">fornecedores</span>
+        </div>
+        <div class="flink"></div>
+        <div class="fnode">
+          <span class="fnum mono">03</span>
+          <span class="fname" data-i18n="c2f3n">Ordem de Compra</span>
+          <span class="fdesc" data-i18n="c2f3d">aprovação</span>
+        </div>
+        <div class="flink"></div>
+        <div class="fnode">
+          <span class="fnum mono">04</span>
+          <span class="fname" data-i18n="c2f4n">Recebimento</span>
+          <span class="fdesc" data-i18n="c2f4d">estoque</span>
+        </div>
+        <div class="flink"></div>
+        <div class="fnode">
+          <span class="fnum mono">05</span>
+          <span class="fname" data-i18n="c2f5n">Despesa</span>
+          <span class="fdesc" data-i18n="c2f5d">financeiro</span>
+        </div>
+      </div>
+
+      <div class="featured-grid">
+        <ul class="featured-bullets">
+          <li data-i18n="c2b1"><b>DRE gerencial</b> — ~22 telas: cascata, DFC, orçado vs. realizado, forecasts, travamento de períodos e log de auditoria.</li>
+          <li data-i18n="c2b2"><b>Fiscal</b> — emissão de NF-e integrada (sped-nfe), com alíquotas, CFOPs e CSTs.</li>
+          <li data-i18n="c2b3"><b>Estoque &amp; produção</b> — SKUs por tipo, BOM, múltiplos armazéns e ordens de venda, serviço e produção.</li>
+          <li data-i18n="c2b4"><b>Pagamentos</b> — Asaas, Pagar.me, Mercado Pago e Stripe como plugins; Bling para NF-e.</li>
+          <li data-i18n="c2b5"><b>Migrations redesenhadas</b> — ledger por migration, idempotente, para deploy simultâneo em 3 produções a partir de um repo.</li>
+          <li data-i18n="c2b6"><b>Frontend incremental</b> — Vue 3 + Tailwind convivendo com o legado jQuery/Bootstrap, sem big-bang rewrite.</li>
+        </ul>
+        <div class="featured-meta">
+          <div class="roleline" data-i18n="feat2_role">papel · arquitetura, backend, fiscal, full cycle</div>
+          <div class="case-stats">
+            <div class="cs"><span class="cv">90<sup>+</sup></span><span class="ck" data-i18n="cs_k1">controllers</span></div>
+            <div class="cs"><span class="cv">110<sup>+</sup></span><span class="ck" data-i18n="cs_k2">models</span></div>
+            <div class="cs"><span class="cv">570<sup>+</sup></span><span class="ck" data-i18n="cs_k3">migrations</span></div>
+            <div class="cs"><span class="cv">1.7k</span><span class="ck" data-i18n="cs_k4">commits</span></div>
+          </div>
+          <div class="featured-stack">
+            <span>PHP 8</span><span>CodeIgniter 3</span><span>MySQL</span>
+            <span>Vue 3</span><span>Tailwind</span><span>Laravel Mix</span>
+            <span>sped-nfe</span><span>Asaas</span><span>Mercado Pago</span><span>Stripe</span><span>Bling</span>
           </div>
         </div>
       </div>

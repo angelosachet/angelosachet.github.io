@@ -294,7 +294,7 @@ section { position: relative; padding: 0 72px 0 108px; }
 }
 .orb-wrap {
   position: absolute; inset: 0;
-  touch-action: none;
+  touch-action: pan-y;
 }
 .orb-wrap::after {
   content: ""; position: absolute; inset: 6%;
@@ -678,6 +678,10 @@ html[data-theme="light"] .term { box-shadow: 0 24px 50px -36px rgba(0,0,0,.25); 
 .flow .fnode:hover { border-color: var(--accent); }
 .flow .fnode .fic { color: var(--accent); width: 20px; height: 20px; }
 .flow .fnode .fic svg { width: 20px; height: 20px; }
+.flow .fnode .fnum {
+  font-size: 10px; color: var(--accent);
+  letter-spacing: .12em;
+}
 .flow .fnode .fname { font-size: 14.5px; font-weight: 500; color: var(--fg); letter-spacing: -0.01em; }
 .flow .fnode .fdesc {
   font-family: 'Fira Code', monospace; font-size: 10px;
@@ -725,13 +729,14 @@ html[data-theme="light"] .term { box-shadow: 0 24px 50px -36px rgba(0,0,0,.25); 
 @media (max-width: 880px) { .featured-grid { grid-template-columns: 1fr; gap: 28px; } }
 .featured-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 13px; }
 .featured-bullets li {
-  display: flex; align-items: flex-start; gap: 12px;
+  position: relative;
+  padding-left: 26px;
   color: var(--fg-2); font-size: 14px; font-weight: 300; line-height: 1.55;
 }
 .featured-bullets li::before {
   content: "→"; color: var(--accent);
   font-family: 'Fira Code', monospace;
-  flex-shrink: 0;
+  position: absolute; left: 0; top: 0;
 }
 .featured-bullets li b { color: var(--fg); font-weight: 500; }
 .featured-meta .roleline {
@@ -745,6 +750,30 @@ html[data-theme="light"] .term { box-shadow: 0 24px 50px -36px rgba(0,0,0,.25); 
   padding: 6px 12px;
   border: 1px solid var(--line-2); border-radius: 999px;
   color: var(--fg-2);
+}
+
+/* second case card + stats */
+.featured-card + .featured-card { margin-top: 26px; }
+.case-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 18px;
+}
+.case-stats .cs {
+  padding: 14px 14px 12px;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 4px;
+  background: color-mix(in oklab, var(--bg-3) 55%, transparent);
+}
+.case-stats .cs:last-child { border-right: none; }
+.case-stats .cv { font-weight: 280; font-size: 23px; letter-spacing: -0.02em; line-height: 1; }
+.case-stats .cv sup { color: var(--accent); font-size: .52em; vertical-align: top; }
+.case-stats .ck {
+  font-family: 'Fira Code', monospace; font-size: 8.5px;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg-3);
 }
 
 /* ---------- github ---------- */
@@ -861,6 +890,66 @@ footer {
 footer .ok { color: var(--accent); }
 @media (max-width: 1180px) { footer { padding: 30px 48px; } }
 @media (max-width: 760px) { footer { padding: 26px 20px; } }
+
+/* ---------- mobile refinements ---------- */
+@media (max-width: 760px) {
+  .hero { padding-top: 92px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 54px); }
+  .hero .sub { font-size: 15px; margin-top: 20px; }
+  .status-chip { font-size: 10px; padding: 7px 12px; }
+  .readouts {
+    width: 100%; max-width: none;
+    display: grid; grid-template-columns: 1fr;
+    border-radius: 14px;
+    margin-top: 28px;
+  }
+  .readouts .ro {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    flex-direction: row; align-items: baseline; justify-content: space-between;
+    gap: 14px; padding: 13px 16px;
+  }
+  .readouts .ro:last-child { border-bottom: none; }
+  .hero .ctas { margin-top: 28px; }
+  .hero .ctas .btn { flex: 1 1 auto; justify-content: center; min-height: 48px; }
+  .chrome .toggle { padding: 9px 13px; }
+  .hero-right { max-width: min(420px, 88vw); }
+  .orb-hint { bottom: -2%; }
+
+  .sect-head { padding: 74px 0 34px; }
+  .sect-head h2 { font-size: clamp(31px, 9vw, 42px); }
+  .about-grid { padding-bottom: 40px; gap: 36px; }
+  .about-grid .lead { font-size: 21px; }
+  .term { margin-bottom: 78px; }
+  .term-body { font-size: 11.5px; padding: 16px 16px 20px; min-height: 150px; }
+
+  .stack-wrap, .timeline, .featured, .gh-section { padding-bottom: 80px; }
+  .stack-cat { padding: 26px 20px 28px; }
+
+  .role { padding: 30px 0; grid-template-columns: 32px 1fr; gap: 12px 14px; }
+  .roles::before { left: 6px; }
+  .role .node-dot { width: 13px; height: 13px; }
+
+  .featured-card h3 { font-size: clamp(26px, 7.4vw, 33px); }
+  .featured-card > p { font-size: 14.5px; }
+  .flow { margin-top: 34px; }
+  .featured-grid { margin-top: 30px; }
+
+  .gh-cell { padding: 22px 18px 20px; }
+  .gh-cell .v { font-size: clamp(32px, 9vw, 44px); }
+  .dotfield { margin-top: 22px; }
+
+  .case-stats { grid-template-columns: repeat(2, 1fr); }
+  .case-stats .cs:nth-child(2n) { border-right: none; }
+  .case-stats .cs:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+
+  .cta { padding: 88px 0 64px; }
+  .cta h2 { font-size: clamp(40px, 12.5vw, 60px); }
+  .email-row { flex-direction: column; gap: 14px; }
+  .cta .links { margin-top: 38px; }
+  .cta .links .btn { width: 100%; justify-content: center; min-height: 48px; }
+  .cta .clock { margin-top: 44px; padding: 0 8px; line-height: 1.7; }
+}
 
 /* ---------- reveals ---------- */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }

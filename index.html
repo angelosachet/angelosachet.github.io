@@ -1,376 +1,411 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="color-scheme" content="dark light" />
-<meta name="theme-color" id="theme-color" content="#0a0d0b" />
-<title>Angelo Sachet — Backend, Fullstack, Infra</title>
-<meta name="description" content="Angelo Sachet — engenheiro de software. Backend, fullstack e infra. Node.js, PostgreSQL, Docker, IA aplicada." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Angelo Tech · Sistemas, WhatsApp e sites para sua empresa · Urussanga/SC</title>
+<meta name="description" content="Sistemas sob medida, atendimento automático no WhatsApp, sites e lojas virtuais para pequenas e médias empresas. Urussanga e região, e todo o Brasil online. Orçamento gratuito." />
+<link rel="canonical" href="https://angelosachet.github.io/" />
+<meta name="theme-color" content="#f5f2ea" />
+<meta name="color-scheme" content="light" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Angelo Sachet — Backend, Fullstack, Infra" />
-<meta property="og:description" content="Engenheiro de software. Sistemas que não caem, APIs que escalam: Node.js, PostgreSQL, Docker, IA aplicada, WhatsApp Business, Open Banking." />
+<meta property="og:site_name" content="Angelo Tech" />
+<meta property="og:title" content="Angelo Tech · Sua empresa sem depender de planilha e trabalho manual" />
+<meta property="og:description" content="Sistemas, automações de WhatsApp e sites sob medida para pequenas e médias empresas. Você fala o que precisa resolver, eu entrego funcionando." />
 <meta property="og:url" content="https://angelosachet.github.io/" />
 <meta property="og:locale" content="pt_BR" />
 <meta name="twitter:card" content="summary" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0d0b'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%237fbf6f' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%237fbf6f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%237fbf6f'/%3E%3Ccircle cx='49' cy='32' r='2.6' fill='%23f2f4ee'/%3E%3Ccircle cx='20.5' cy='18.5' r='2.6' fill='%23f2f4ee'/%3E%3Ccircle cx='24' cy='47' r='2.6' fill='%23f2f4ee'/%3E%3C/svg%3E" />
-<script>
-  // boot contract: mark JS as available, pick the theme before first paint (no flash),
-  // and never leave the hero hidden if something downstream fails.
-  (function () {
-    var d = document.documentElement;
-    d.classList.add('js');
-    try {
-      var t = localStorage.getItem('pf2.theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      d.setAttribute('data-theme', t);
-    } catch (e) {}
-    setTimeout(function () { d.classList.add('booted', 'orb-on'); }, 4000);
-  })();
-</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e5420'/%3E%3Cpath d='M20 46 32 16l12 30M24.5 36h15' fill='none' stroke='%23f5f2ea' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..500,0..100,0..1&family=Fira+Code:wght@300;400;500;600&family=Geist:wght@200..600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="portfolio-v2.css" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400..600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Angelo Tech",
+  "description": "Sistemas sob medida, automações de WhatsApp, sites e lojas virtuais para pequenas e médias empresas.",
+  "url": "https://angelosachet.github.io/",
+  "telephone": "+55-48-98454-9312",
+  "email": "sachetangelo@gmail.com",
+  "founder": { "@type": "Person", "name": "Angelo Sachet" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Urussanga", "addressRegion": "SC", "addressCountry": "BR" },
+  "areaServed": [
+    { "@type": "City", "name": "Urussanga" },
+    { "@type": "State", "name": "Santa Catarina" },
+    { "@type": "Country", "name": "Brasil" }
+  ]
+}
+</script>
 </head>
 <body>
 
-<a class="skip" href="#main" data-i18n="skip">pular para o conteúdo</a>
+<!--
+  WhatsApp: todos os links usam wa.me/5548984549312.
+  Para trocar o número, substitua "5548984549312" neste arquivo (o texto da
+  mensagem vem depois de ?text= e já está codificado).
+-->
 
-<!-- section rail: numbers match the eyebrows -->
-<nav class="rail" data-i18n-aria="nav_label" aria-label="seções">
-  <a href="#about" data-sect="about"><b>01</b><span data-i18n="nav_about">sobre</span></a>
-  <div class="rail-line"></div>
-  <a href="#stack" data-sect="stack"><b>02</b><span data-i18n="nav_stack">stack</span></a>
-  <div class="rail-line"></div>
-  <a href="#work" data-sect="work"><b>03</b><span data-i18n="nav_work">trabalho</span></a>
-  <div class="rail-line"></div>
-  <a href="#github" data-sect="github"><b>04</b><span>github</span></a>
-  <div class="rail-line"></div>
-  <a href="#contact" data-sect="contact"><b>05</b><span data-i18n="nav_contact">contato</span></a>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l.36.572-1 3.648 3.736-.98zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.296-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01a1.1 1.1 0 0 0-.793.371c-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5h16v10H9l-5 4z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m15 15 5 5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12H6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 11V9a3 3 0 0 1 3-3h12m-3-3 3 3-3 3M20 13v2a3 3 0 0 1-3 3H5m3 3-3-3 3-3"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m6 6 3 3M4 8l4-4"/></symbol>
+</svg>
 
-<!-- chrome -->
-<header class="chrome">
-  <a class="brand mono" href="#top">
-    <span class="dot"></span>
-    <span>angelo.sachet</span>
-  </a>
-  <div class="right">
-    <button class="toggle mono" id="lang-toggle" type="button"><span id="lang-label">pt → en</span></button>
-    <button class="toggle mono" id="theme-toggle" type="button"><span id="theme-label">claro</span></button>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#topo"><span class="brand-mark" aria-hidden="true">A</span>Angelo Tech</a>
+    <nav class="topnav" aria-label="Seções da página">
+      <a href="#problemas">O que eu resolvo</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="conteudo">
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="top">
-  <div class="hero-left">
-    <span class="status-chip boot"><span class="led"></span><span data-i18n="status_chip"><b>Angelo Sachet</b> — aberto a propostas</span></span>
-    <h1>
-      <span class="line"><span class="l" data-i18n="hero_l1">Sistemas que</span></span>
-      <span class="line"><span class="l stroke" data-i18n="hero_l2">não caem,</span></span>
-      <span class="line"><em class="l" data-fit data-i18n="hero_l3">APIs que escalam.</em></span>
-    </h1>
-    <p class="sub boot" data-i18n="hero_sub">
-      Backend, fullstack e infra. Construo plataformas SaaS reais — do esquema do banco ao deploy em produção, passando por IA, WhatsApp Business e Open Banking.
-    </p>
-    <div class="readouts">
-      <div class="ro boot"><span class="k" data-i18n="ro1k">uptime</span><span class="v" data-i18n="ro1v"><span id="uptime">4+ anos em produção</span></span></div>
-      <div class="ro boot"><span class="k" data-i18n="ro2k">base</span><span class="v" data-i18n="ro2v">Brasil · UTC−3 · remoto</span></div>
-      <div class="ro boot"><span class="k" data-i18n="ro3k">status</span><span class="v" data-i18n="ro3v"><span class="ok">●</span> disponível</span></div>
-    </div>
-    <div class="ctas">
-      <a class="btn primary boot" href="#work"><span data-i18n="cta_work">Ver trabalho</span></a>
-      <a class="btn ghost boot" href="https://github.com/angelosachet" target="_blank" rel="noopener"><span>GitHub</span><span class="arrow">↗</span></a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="orb-wrap" id="orb-wrap" role="img" data-i18n-aria="orb_aria" aria-label="Diagrama animado: requisições percorrendo WhatsApp, Nginx, Node, OpenAI, Redis, PostgreSQL, Supabase, Docker e Git">
-      <canvas id="orb-canvas" aria-hidden="true"></canvas>
-      <div id="orb-chips" aria-hidden="true"></div>
-      <div class="orb-hub" id="orb-hub"><span>AS</span></div>
-      <div class="orb-hint mono" id="orb-trace" aria-live="off"><span class="lbl">arraste para girar</span><span class="ok" hidden>● ok</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TICKER ================= -->
-<div class="ticker" aria-hidden="true">
-  <div class="track" id="ticker-track"></div>
-</div>
-
-<!-- ================= ABOUT ================= -->
-<section id="about">
-  <div class="container">
-    <div class="sect-head">
-      <div>
-        <span class="label mono"><b>01</b><span data-i18n="nav_about">sobre</span></span>
-        <h2 data-i18n="about_h2">Backend é onde a<br/><em>verdade</em> mora.</h2>
-      </div>
-      <div class="aside" data-i18n="about_aside">// quatro anos em produção<br/>// fintech · mobilidade · saas · ia<br/>// full cycle quando precisa</div>
-    </div>
-
-    <div class="about-grid">
-      <p class="lead" data-i18n="about_lead">
-        Eu construo o que sustenta o produto: <em>arquitetura, dados, integrações, observabilidade.</em> Quando o front pede, fecho o ciclo. Quando o servidor pede, abro o terminal.
-      </p>
-      <div class="facts">
-        <div class="fact"><div class="k" data-i18n="k_focus">foco</div><div class="v" data-i18n="fact_focus">Backend e infra: <b>Node, Express, PostgreSQL, Docker</b></div></div>
-        <div class="fact"><div class="k" data-i18n="k_also">também</div><div class="v" data-i18n="fact_also">React, Vue, AngularJS, Ionic — fullstack quando o time precisa</div></div>
-        <div class="fact"><div class="k" data-i18n="k_domains">domínios</div><div class="v" data-i18n="fact_domains"><b>Fintech</b>, mobilidade, SaaS, IA aplicada, automação</div></div>
-        <div class="fact"><div class="k" data-i18n="k_mode">modo</div><div class="v" data-i18n="fact_mode">CLT, PJ ou freelance — remoto preferido</div></div>
-      </div>
-    </div>
-
-    <div class="term">
-      <div class="term-bar" aria-hidden="true">
-        <span class="tl"></span><span class="tl"></span><span class="tl"></span>
-        <span class="title">angelo@prod: ~</span>
-      </div>
-      <div class="term-body" id="term-body"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= STACK ================= -->
-<section id="stack">
-  <div class="container stack-wrap">
-    <div class="sect-head">
-      <div>
-        <span class="label mono"><b>02</b><span data-i18n="nav_stack">stack</span></span>
-        <h2 data-i18n="stack_h2">Ferramentas que uso<br/><em>de verdade.</em></h2>
-      </div>
-      <div class="aside" data-i18n="stack_aside">// lista curada: só o que está em produção<br/>// em algum projeto meu agora</div>
-    </div>
-
-    <div class="stack-cats">
-      <div class="stack-cat">
-        <h3 data-i18n="cat_backend">Backend & Infra</h3>
-        <ul class="stack-list" id="stack-backend"></ul>
-        <div class="stack-note" data-i18n="note_backend">em produção na <b>Fastalk</b> e <b>Pro Racing</b></div>
-      </div>
-      <div class="stack-cat">
-        <h3 data-i18n="cat_front">Fullstack</h3>
-        <ul class="stack-list" id="stack-front"></ul>
-        <div class="stack-note" data-i18n="note_front">UIs de SaaS, carteira digital e apps híbridos</div>
-      </div>
-      <div class="stack-cat">
-        <h3 data-i18n="cat_lang">Linguagens</h3>
-        <ul class="stack-list" id="stack-lang"></ul>
-        <div class="stack-note" data-i18n="note_lang">JS/TS no dia a dia, PHP em legado vivo</div>
-      </div>
-      <div class="stack-cat">
-        <h3 data-i18n="cat_tools">Ferramentas</h3>
-        <ul class="stack-list" id="stack-tools"></ul>
-        <div class="stack-note" data-i18n="note_tools">CI/CD com GitHub Actions, deploy em VPS</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WORK ================= -->
-<section id="work">
-  <div class="container timeline">
-    <div class="sect-head">
-      <div>
-        <span class="label mono"><b>03</b><span data-i18n="nav_work">trabalho</span></span>
-        <h2 data-i18n="exp_h2">Onde estive<br/><em>construindo coisas.</em></h2>
-      </div>
-      <div class="aside" data-i18n="exp_aside">// 4 empresas · dezenas de releases<br/>// zero deploy na sexta sem rollback</div>
-    </div>
-    <div class="roles" id="roles"></div>
-  </div>
-</section>
-
-<!-- ================= CASES ================= -->
-<section>
-  <div class="container featured">
-    <article class="featured-card">
-      <span class="tag mono" data-i18n="feat_tag">case 01 / saas em produção</span>
-      <h3 data-i18n="feat_title">Fastalk — WhatsApp como canal <em>profissional</em>, com IA.</h3>
-      <p data-i18n="feat_p">
-        SaaS multi-tenant que transforma o WhatsApp em canal completo de vendas e suporte: filas, distribuição automática, campanhas, relatórios — e um motor de IA chamado <b>EVA</b> que faz triagem inteligente de leads via OpenAI.
-      </p>
-
-      <ol class="flow" data-i18n-aria="flow1_aria" aria-label="Fluxo da arquitetura: WhatsApp, EVA IA, filas, time">
-        <li class="fnode">
-          <span class="fic" data-icon="whatsapp"></span>
-          <span class="fname" data-i18n="flow1n">WhatsApp</span>
-          <span class="fdesc" data-i18n="flow1d">entrada</span>
-        </li>
-        <li class="flink" aria-hidden="true"></li>
-        <li class="fnode">
-          <span class="fic" data-icon="openai"></span>
-          <span class="fname" data-i18n="flow2n">EVA · IA</span>
-          <span class="fdesc" data-i18n="flow2d">triagem gpt</span>
-        </li>
-        <li class="flink" aria-hidden="true"></li>
-        <li class="fnode">
-          <span class="fic" data-icon="redis"></span>
-          <span class="fname" data-i18n="flow3n">Filas</span>
-          <span class="fdesc" data-i18n="flow3d">distribuição</span>
-        </li>
-        <li class="flink" aria-hidden="true"></li>
-        <li class="fnode">
-          <span class="fic" data-icon="github"></span>
-          <span class="fname" data-i18n="flow4n">Time</span>
-          <span class="fdesc" data-i18n="flow4d">atendimento</span>
-        </li>
-      </ol>
-
-      <div class="featured-grid">
-        <ul class="featured-bullets">
-          <li data-i18n="fb1"><b>Multi-tenancy</b> — isolamento por cliente, billing e operação 24/7 em produção.</li>
-          <li data-i18n="fb2"><b>Motor EVA</b> — GPT triando leads, classificando intenção e roteando filas.</li>
-          <li data-i18n="fb3"><b>Integrações</b> — WhatsApp Business API, n8n, webhooks, OpenAI.</li>
-          <li data-i18n="fb4"><b>CI/CD</b> — GitHub Actions + Docker + VPS, deploys idempotentes.</li>
-        </ul>
-        <div class="featured-meta">
-          <div class="fact"><div class="k" data-i18n="k_role">papel</div><div class="v" data-i18n="feat_role">arquitetura, backend, infra, full cycle</div></div>
-          <div class="fact"><div class="k" data-i18n="k_stack">stack</div><div class="v mono stack-line">Node.js, Express, React, PostgreSQL, Supabase, Docker, GitHub Actions, OpenAI API, WhatsApp API, n8n</div></div>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="topo" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Urussanga/SC · atendo todo o Brasil</p>
+        <h1 id="hero-title">Sua empresa atendendo, vendendo e se organizando <em>sem depender de planilha</em> e trabalho manual.</h1>
+        <p class="lede">Crio sistemas, automações de WhatsApp e sites sob medida para pequenas e médias empresas. Você fala o que precisa resolver, eu entrego funcionando.</p>
+        <div class="hero-actions" id="hero-actions">
+          <a class="btn btn-wa" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp
+          </a>
+          <a class="link-more" href="#projetos">Ver projetos<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
         </div>
+        <p class="hero-note">Orçamento gratuito e sem compromisso.</p>
       </div>
-    </article>
 
-    <article class="featured-card">
-      <span class="tag mono" data-i18n="feat2_tag">case 02 / erp sob medida</span>
-      <h3 data-i18n="feat2_title">Fastalk CRM — de CRM genérico a <em>ERP brasileiro</em> sob medida.</h3>
-      <p data-i18n="feat2_p">
-        Um Perfex CRM (PHP/CodeIgniter + MySQL) transformado em ERP completo — do orçamento à entrega, passando por compras, produção, estoque e fiscal — sem o custo e a rigidez de um ERP de mercado.
-      </p>
-
-      <ol class="flow flow-5" data-i18n-aria="flow2_aria" aria-label="Fluxo de compras: requisição, cotação, ordem de compra, recebimento, despesa">
-        <li class="fnode">
-          <span class="fnum mono">01</span>
-          <span class="fname" data-i18n="c2f1n">Requisição</span>
-          <span class="fdesc" data-i18n="c2f1d">necessidade</span>
-        </li>
-        <li class="flink" aria-hidden="true"></li>
-        <li class="fnode">
-          <span class="fnum mono">02</span>
-          <span class="fname" data-i18n="c2f2n">Cotação</span>
-          <span class="fdesc" data-i18n="c2f2d">fornecedores</span>
-        </li>
-        <li class="flink" aria-hidden="true"></li>
-        <li class="fnode">
-          <span class="fnum mono">03</span>
-          <span class="fname" data-i18n="c2f3n">Ordem de Compra</span>
-          <span class="fdesc" data-i18n="c2f3d">aprovação</span>
-        </li>
-        <li class="flink" aria-hidden="true"></li>
-        <li class="fnode">
-          <span class="fnum mono">04</span>
-          <span class="fname" data-i18n="c2f4n">Recebimento</span>
-          <span class="fdesc" data-i18n="c2f4d">estoque</span>
-        </li>
-        <li class="flink" aria-hidden="true"></li>
-        <li class="fnode">
-          <span class="fnum mono">05</span>
-          <span class="fname" data-i18n="c2f5n">Despesa</span>
-          <span class="fdesc" data-i18n="c2f5d">financeiro</span>
-        </li>
-      </ol>
-
-      <div class="featured-grid">
-        <ul class="featured-bullets" data-cols="2">
-          <li data-i18n="c2b1"><b>DRE gerencial</b> — ~22 telas: cascata, DFC, orçado vs. realizado, forecasts, travamento de períodos e log de auditoria.</li>
-          <li data-i18n="c2b2"><b>Fiscal</b> — emissão de NF-e integrada (sped-nfe), com alíquotas, CFOPs e CSTs.</li>
-          <li data-i18n="c2b3"><b>Estoque &amp; produção</b> — SKUs por tipo, BOM, múltiplos armazéns e ordens de venda, serviço e produção.</li>
-          <li data-i18n="c2b4"><b>Pagamentos</b> — Asaas, Pagar.me, Mercado Pago e Stripe como plugins; Bling para NF-e.</li>
-          <li data-i18n="c2b5"><b>Migrations redesenhadas</b> — ledger por migration, idempotente, para deploy simultâneo em 3 produções a partir de um repo.</li>
-          <li data-i18n="c2b6"><b>Frontend incremental</b> — Vue 3 + Tailwind convivendo com o legado jQuery/Bootstrap, sem big-bang rewrite.</li>
-        </ul>
-        <div class="featured-meta">
-          <div class="fact"><div class="k" data-i18n="k_role">papel</div><div class="v" data-i18n="feat2_role">arquitetura, backend, fiscal, full cycle</div></div>
-          <div class="case-stats">
-            <div class="cs"><span class="cv">90<sup>+</sup></span><span class="ck" data-i18n="cs_k1">controllers</span></div>
-            <div class="cs"><span class="cv">110<sup>+</sup></span><span class="ck" data-i18n="cs_k2">models</span></div>
-            <div class="cs"><span class="cv">570<sup>+</sup></span><span class="ck" data-i18n="cs_k3">migrations</span></div>
-            <div class="cs"><span class="cv">1.7k</span><span class="ck" data-i18n="cs_k4">commits</span></div>
+      <div class="hero-art" role="img" aria-label="Ilustração: uma planilha bagunçada ficando para trás e, na frente, um pedido organizado pelo sistema, com orçamento aprovado, estoque separado, nota emitida e cliente avisado no WhatsApp.">
+        <div class="sheet" aria-hidden="true">
+          <div class="sheet-row sheet-cols"><span></span><span>A</span><span>B</span><span>C</span></div>
+          <div class="sheet-row"><span>1</span><span><b>Cliente</b></span><span><b>Pedido</b></span><span><b>Situação</b></span></div>
+          <div class="sheet-row"><span>2</span><span>Silva</span><span>orç. 2?</span><span class="hl-y">ver c/ João</span></div>
+          <div class="sheet-row"><span>3</span><span>Ferragens M.</span><span>—</span><span class="hl-r">NF pendente!!</span></div>
+          <div class="sheet-row"><span>4</span><span>Maria</span><span>#1038</span><span>pagou??</span></div>
+          <div class="sheet-row"><span>5</span><span class="hl-y">ligar amanhã</span><span></span><span>#REF!</span></div>
+          <div class="sheet-tab">controle_FINAL_v3 (2).xlsx</div>
+        </div>
+        <div class="syscard" aria-hidden="true">
+          <div class="syscard-head">
+            <span class="syscard-dot"></span>
+            <span class="syscard-title">Pedido #1042</span>
+            <span class="syscard-time">hoje, 09:41</span>
           </div>
-          <div class="fact"><div class="k" data-i18n="k_stack">stack</div><div class="v mono stack-line">PHP 8, CodeIgniter 3, MySQL, Vue 3, Tailwind, Laravel Mix, sped-nfe, Asaas, Mercado Pago, Stripe, Bling</div></div>
+          <ol class="syscard-steps">
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>Orçamento aprovado</li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>Estoque separado</li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>Nota fiscal emitida</li>
+            <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>Cliente avisado no WhatsApp</li>
+          </ol>
+          <div class="syscard-foot">Tudo num lugar só, sem retrabalho.</div>
         </div>
       </div>
-    </article>
-  </div>
-</section>
-
-<!-- ================= GITHUB ================= -->
-<section id="github">
-  <div class="container gh-section">
-    <div class="sect-head">
-      <div>
-        <span class="label mono"><b>04</b><span>github</span></span>
-        <h2 data-i18n="gh_h2">Em código, medido<br/>em <em>commits.</em></h2>
-      </div>
-      <div class="aside" data-i18n="gh_aside">// números do perfil público<br/>// github.com/angelosachet</div>
     </div>
+  </section>
 
-    <div class="gh-grid">
-      <div class="gh-cell">
-        <div class="k" data-i18n="gh_k1">repositórios</div>
-        <div class="v"><span class="counter" id="gh-repos" data-target="16">0</span><sup>+</sup></div>
-        <div class="src" data-live data-i18n="gh_static">estático</div>
-      </div>
-      <div class="gh-cell">
-        <div class="k" data-i18n="gh_k2">linguagens</div>
-        <div class="v"><span class="counter" id="gh-langs" data-target="5">0</span></div>
-        <div class="src" data-live data-i18n="gh_static">estático</div>
-      </div>
-      <div class="gh-cell">
-        <div class="k" data-i18n="gh_k3">anos em produção</div>
-        <div class="v"><span class="counter" data-target="4">0</span><sup>+</sup></div>
-        <div class="src">since nov/2021</div>
-      </div>
-      <div class="gh-cell">
-        <div class="k" data-i18n="gh_k4">stack principal</div>
-        <div class="v text">Node · PG<br/>Docker</div>
-        <div class="src">production-grade</div>
+  <!-- ============ PROBLEMAS ============ -->
+  <section class="section" id="problemas" aria-labelledby="problemas-title">
+    <div class="wrap">
+      <header class="sect-head">
+        <p class="eyebrow">O que eu resolvo</p>
+        <h2 id="problemas-title">Qual desses problemas é o seu?</h2>
+      </header>
+
+      <ul class="pains">
+        <li class="pain">
+          <span class="pain-ico" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span>
+          <h3 class="pain-q">Perco cliente porque demoro pra responder</h3>
+          <p class="pain-a">Atendente virtual no WhatsApp que responde na hora, tira dúvidas, faz a triagem e passa pra sua equipe só o que precisa de gente.</p>
+          <a class="pain-cta" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site.%20Perco%20cliente%20porque%20demoro%20pra%20responder." target="_blank" rel="noopener">Quero resolver isso<span class="sr-only">: perco cliente porque demoro pra responder</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="pain">
+          <span class="pain-ico" aria-hidden="true"><svg class="ico"><use href="#i-sheet"/></svg></span>
+          <h3 class="pain-q">Controlo tudo em planilha e vivo me perdendo</h3>
+          <p class="pain-a">Sistema sob medida para orçamentos, compras, estoque, financeiro e nota fiscal, tudo num lugar só.</p>
+          <a class="pain-cta" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site.%20Controlo%20tudo%20em%20planilha%20e%20vivo%20me%20perdendo." target="_blank" rel="noopener">Quero resolver isso<span class="sr-only">: controlo tudo em planilha e vivo me perdendo</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="pain">
+          <span class="pain-ico" aria-hidden="true"><svg class="ico"><use href="#i-search"/></svg></span>
+          <h3 class="pain-q">Meu site não aparece no Google</h3>
+          <p class="pain-a">Site novo ou reformulado, rápido e pensado pra ser encontrado por quem procura o que você vende.</p>
+          <a class="pain-cta" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site.%20Meu%20site%20n%C3%A3o%20aparece%20no%20Google." target="_blank" rel="noopener">Quero resolver isso<span class="sr-only">: meu site não aparece no Google</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="pain">
+          <span class="pain-ico" aria-hidden="true"><svg class="ico"><use href="#i-bag"/></svg></span>
+          <h3 class="pain-q">Quero vender pela internet</h3>
+          <p class="pain-a">Loja virtual com a sua cara, pronta pra receber pedidos e pagamentos.</p>
+          <a class="pain-cta" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site.%20Quero%20vender%20pela%20internet." target="_blank" rel="noopener">Quero resolver isso<span class="sr-only">: quero vender pela internet</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="pain">
+          <span class="pain-ico" aria-hidden="true"><svg class="ico"><use href="#i-repeat"/></svg></span>
+          <h3 class="pain-q">Faço as mesmas tarefas todo dia, na mão</h3>
+          <p class="pain-a">Automações que fazem o repetitivo por você: cadastros, avisos, relatórios.</p>
+          <a class="pain-cta" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site.%20Fa%C3%A7o%20as%20mesmas%20tarefas%20todo%20dia%2C%20na%20m%C3%A3o." target="_blank" rel="noopener">Quero resolver isso<span class="sr-only">: faço as mesmas tarefas todo dia, na mão</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="pain">
+          <span class="pain-ico" aria-hidden="true"><svg class="ico"><use href="#i-tool"/></svg></span>
+          <h3 class="pain-q">Meu site vive com problema</h3>
+          <p class="pain-a">Manutenção mensal: atualizações, correções e melhorias, sem você ter que se preocupar.</p>
+          <a class="pain-cta" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site.%20Meu%20site%20vive%20com%20problema." target="_blank" rel="noopener">Quero resolver isso<span class="sr-only">: meu site vive com problema</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PROJETOS ============
+       Cada projeto tem uma ilustração no lugar do print. Para usar o print real,
+       troque o conteúdo do <figure class="shot"> por:
+         <img src="assets/projetos/NOME.webp" alt="descrição do print" width="1200" height="750" loading="lazy" />
+       e apague o <figcaption class="shot-tag">.
+       "Resultado": só entra com número real. Modelo pronto em cada projeto (comentado).
+  -->
+  <section class="section section-alt" id="projetos" aria-labelledby="projetos-title">
+    <div class="wrap">
+      <header class="sect-head">
+        <p class="eyebrow">Projetos</p>
+        <h2 id="projetos-title">Alguns projetos entregues</h2>
+      </header>
+
+      <div class="cases">
+        <article class="case">
+          <figure class="shot shot-erp" role="img" aria-label="Ilustração de um sistema de gestão mostrando as etapas do pedido, do orçamento à entrega, e um resumo financeiro.">
+            <div class="mock-app" aria-hidden="true">
+              <div class="mock-side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+              <div class="mock-main">
+                <div class="mock-title">Pedido #2215</div>
+                <ol class="mock-flow">
+                  <li class="done">Orçamento</li><li class="done">Compras</li><li class="done">Estoque</li><li class="now">Produção</li><li>Nota</li><li>Entrega</li>
+                </ol>
+                <div class="mock-cards">
+                  <ul class="mock-list">
+                    <li><i></i><span class="pill ok">Pago</span></li>
+                    <li><i></i><span class="pill ok">Nota emitida</span></li>
+                    <li><i></i><span class="pill wait">Em produção</span></li>
+                    <li><i></i><span class="pill ok">Entregue</span></li>
+                  </ul>
+                  <div class="mock-bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:72%"></i><i style="--h:90%"></i></div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="shot-tag">Ilustração</figcaption>
+          </figure>
+          <div class="case-body">
+            <h3>Sistema de gestão sob medida (ERP)</h3>
+            <dl class="case-dl">
+              <div><dt class="dt-pain">Problema</dt><dd>A empresa usava um sistema genérico e planilhas soltas, e não conseguia emitir nota nem enxergar o financeiro.</dd></div>
+              <div><dt class="dt-fix">Solução</dt><dd>Um sistema único que acompanha tudo, do orçamento à entrega, passando por compras, estoque, produção, nota fiscal e relatórios financeiros.</dd></div>
+              <!-- <div><dt class="dt-result">Resultado</dt><dd>PREENCHER COM DADO REAL</dd></div> -->
+            </dl>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="shot shot-chat" role="img" aria-label="Ilustração de uma conversa no WhatsApp: a pessoa pergunta sobre uma certidão, o assistente explica o que é preciso e encaminha para o setor certo.">
+            <div class="chat" aria-hidden="true">
+              <div class="chat-head"><span class="chat-av">C</span><span>Cartório · Atendimento</span></div>
+              <p class="msg msg-in">Oi! Preciso de uma segunda via de certidão de nascimento.</p>
+              <p class="msg msg-out">Claro! Pra isso eu preciso do nome completo e da data de nascimento. Pode me mandar?</p>
+              <p class="msg msg-in">Maria Souza, 12/03/1990</p>
+              <p class="msg msg-out">Obrigado! Já encaminhei pro setor de Registro Civil. ✓</p>
+            </div>
+            <figcaption class="shot-tag">Ilustração</figcaption>
+          </figure>
+          <div class="case-body">
+            <h3>Atendimento automático no WhatsApp para cartório</h3>
+            <dl class="case-dl">
+              <div><dt class="dt-pain">Problema</dt><dd>Muitas mensagens repetidas e equipe sobrecarregada respondendo as mesmas dúvidas.</dd></div>
+              <div><dt class="dt-fix">Solução</dt><dd>Assistente no WhatsApp que entende o que a pessoa precisa, responde as dúvidas comuns e encaminha para o setor certo.</dd></div>
+              <!-- <div><dt class="dt-result">Resultado</dt><dd>PREENCHER COM DADO REAL</dd></div> -->
+            </dl>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="shot shot-chat" role="img" aria-label="Ilustração de uma conversa no WhatsApp: um cliente relata um problema técnico no simulador e o agente de suporte responde com o passo a passo.">
+            <div class="chat" aria-hidden="true">
+              <div class="chat-head"><span class="chat-av">S</span><span>Suporte técnico</span></div>
+              <p class="msg msg-in">O volante do simulador não está sendo reconhecido.</p>
+              <p class="msg msg-out">Vamos resolver! Primeiro, confira se o cabo USB está firme na porta de trás do computador.</p>
+              <p class="msg msg-out">Depois, reinicie o programa do volante. Voltou a funcionar?</p>
+              <p class="msg msg-in">Voltou, valeu! 🙌</p>
+            </div>
+            <figcaption class="shot-tag">Ilustração</figcaption>
+          </figure>
+          <div class="case-body">
+            <!-- Nome do cliente fora até haver autorização. Com autorização, troque "empresa de simuladores de corrida" pelo nome. -->
+            <h3>Suporte técnico automatizado para empresa de simuladores de corrida</h3>
+            <dl class="case-dl">
+              <div><dt class="dt-pain">Problema</dt><dd>Clientes com dúvidas técnicas sobre os simuladores esperando retorno da equipe.</dd></div>
+              <div><dt class="dt-fix">Solução</dt><dd>Agente de suporte no WhatsApp treinado com a base de conhecimento da empresa.</dd></div>
+              <!-- <div><dt class="dt-result">Resultado</dt><dd>PREENCHER COM DADO REAL</dd></div> -->
+            </dl>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="shot shot-queue" role="img" aria-label="Ilustração: um QR code de cadastro e, ao lado, a mensagem no WhatsApp avisando a posição do participante na fila.">
+            <div class="queue" aria-hidden="true">
+              <svg class="qr" viewBox="0 0 29 29" shape-rendering="crispEdges">
+                <path fill="currentColor" d="M0 0h7v7H0zM22 0h7v7h-7zM0 22h7v7H0z"/>
+                <path fill="#fff" d="M1 1h5v5H1zM23 1h5v5h-5zM1 23h5v5H1z"/>
+                <path fill="currentColor" d="M2 2h3v3H2zM24 2h3v3h-3zM2 24h3v3H2zM9 0h2v2H9zm3 1h2v3h-2zm4-1h3v2h-3zm-7 4h2v2H9zm6 1h2v2h-2zm3 2h2v2h-2zM8 8h3v2H8zm5 0h2v3h-2zm4 1h3v2h-3zm5 0h2v2h-2zm4-1h3v2h-3zM0 9h2v2H0zm3 1h3v2H3zm7 2h3v2h-3zm5 0h2v2h-2zm4 1h2v3h-2zm4-1h3v2h-3zM1 14h2v3H1zm6 0h2v2H7zm5 2h3v2h-3zm5-1h2v2h-2zm8 1h2v2h-2zM4 17h2v2H4zm5 1h2v3H9zm5 1h3v2h-3zm6-1h2v3h-2zm4 1h3v2h-3zM9 23h2v2H9zm4-1h2v3h-2zm4 1h2v2h-2zm4 1h3v2h-3zm5-1h2v2h-2zm-14 4h3v1h-3zm6 0h2v1h-2zm5-1h2v2h-2z"/>
+              </svg>
+              <div class="queue-msg">
+                <span class="queue-k">Sua posição na fila</span>
+                <span class="queue-n">3º</span>
+                <span class="queue-s">Te aviso aqui quando chegar sua vez.</span>
+              </div>
+            </div>
+            <figcaption class="shot-tag">Ilustração</figcaption>
+          </figure>
+          <div class="case-body">
+            <h3>Cadastro e filas para eventos</h3>
+            <dl class="case-dl">
+              <div><dt class="dt-pain">Problema</dt><dd>Filas desorganizadas nos simuladores durante os eventos.</dd></div>
+              <div><dt class="dt-fix">Solução</dt><dd>O participante lê um QR code, se cadastra pelo WhatsApp e acompanha a vez dele.</dd></div>
+              <!-- <div><dt class="dt-result">Resultado</dt><dd>PREENCHER COM DADO REAL</dd></div> -->
+            </dl>
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-    <ul class="repofield" id="repofield" hidden data-i18n-aria="gh_strip_aria" aria-label="repositórios públicos"></ul>
-    <p class="repofield-cap mono" id="repofield-cap" hidden data-i18n="gh_strip_cap">um quadrado por repositório público, cor pela data do último push: <i class="l3"></i> 30 dias <i class="l2"></i> 90 dias <i class="l1"></i> 1 ano</p>
-  </div>
-</section>
+  <!-- ============ PROVA SOCIAL ============
+       Clientes e depoimentos só entram com autorização e texto real.
+       Quando tiver, cole acima do parágrafo .region-text:
 
-<!-- ================= CONTACT ================= -->
-<section id="contact">
-  <div class="container cta">
-    <span class="label mono"><b>05</b><span data-i18n="nav_contact">contato</span></span>
-    <h2 data-i18n="cta_h2">Vamos <em>construir</em> algo?</h2>
-    <div class="email-row">
-      <a class="email" href="mailto:sachetangelo@gmail.com">sachetangelo@gmail.com</a>
-      <button class="copy-btn mono" id="copy-email" type="button" data-i18n="cta_copy">copiar</button>
+       <h2 class="region-title">Quem já trabalha comigo</h2>
+       <ul class="clients">
+         <li>NOME DO CLIENTE</li>
+       </ul>
+       <blockquote class="quote">
+         <p>"DEPOIMENTO REAL, DE 1 A 2 FRASES."</p>
+         <footer>NOME, CARGO, EMPRESA</footer>
+       </blockquote>
+  -->
+  <section class="region" aria-label="Onde eu atendo">
+    <div class="wrap region-in">
+      <span class="region-ico" aria-hidden="true"><svg class="ico"><use href="#i-pin"/></svg></span>
+      <p class="region-text">Atendo empresas de <strong>Urussanga e região</strong>, e também clientes de <strong>todo o Brasil</strong>, online.</p>
     </div>
-    <div class="links">
-      <a class="btn ghost" href="https://github.com/angelosachet" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
-      <a class="btn ghost" href="https://github.com/angelosachet?tab=repositories" target="_blank" rel="noopener"><span data-i18n="cta_repos">Repositórios</span> <span class="arrow">↗</span></a>
-      <a class="btn primary" href="mailto:sachetangelo@gmail.com"><span data-i18n="cta_email_btn">Mandar email</span></a>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section class="section" id="como-funciona" aria-labelledby="como-title">
+    <div class="wrap">
+      <header class="sect-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2 id="como-title">Simples do começo ao fim</h2>
+      </header>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-n" aria-hidden="true">1</span>
+          <h3>Conversa</h3>
+          <p>Você me conta o problema, sem precisar entender nada de tecnologia.</p>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">2</span>
+          <h3>Proposta</h3>
+          <p>Te mando o que vai ser feito, com prazo e valor claros.</p>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">3</span>
+          <h3>Entrega e suporte</h3>
+          <p>Entrego funcionando e continuo por perto para ajustes e melhorias.</p>
+        </li>
+      </ol>
     </div>
-    <div class="clock" data-i18n="clock"><b id="clock-time">--:--</b> em Brasília — costumo responder em até 24h</div>
-  </div>
-</section>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section class="section section-alt" id="sobre" aria-labelledby="sobre-title">
+    <div class="wrap about">
+      <!-- Foto: troque o .avatar por <img class="avatar" src="assets/angelo.webp" alt="Angelo Sachet" width="320" height="320" /> -->
+      <div class="avatar" aria-hidden="true">AS</div>
+      <div class="about-copy">
+        <p class="eyebrow">Sobre</p>
+        <h2 id="sobre-title">Quem vai cuidar do seu projeto</h2>
+        <p>Sou Angelo Sachet, da Angelo Tech. Há mais de 4 anos desenvolvo sistemas que empresas usam todo dia para vender, atender e se organizar. Você fala diretamente comigo, do primeiro contato à entrega.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="duvidas" aria-labelledby="duvidas-title">
+    <div class="wrap faq-wrap">
+      <header class="sect-head">
+        <p class="eyebrow">Dúvidas</p>
+        <h2 id="duvidas-title">Perguntas frequentes</h2>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>Depende do que você precisa. O orçamento é gratuito e sem compromisso.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva?</summary>
+          <p>Um site simples fica pronto em poucas semanas. Sistemas maiores são entregues em etapas, e você já usa as primeiras partes enquanto o resto fica pronto.</p>
+        </details>
+        <details>
+          <summary>Preciso entender de tecnologia?</summary>
+          <p>Não. Você explica o problema do seu jeito, e a parte técnica fica comigo.</p>
+        </details>
+        <details>
+          <summary>E depois que entregar?</summary>
+          <p>Ofereço suporte e manutenção mensal, então você não fica na mão.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FECHAMENTO ============ -->
+  <section class="closing" id="contato" aria-labelledby="contato-title">
+    <div class="wrap closing-in">
+      <h2 id="contato-title">Me conta o que você precisa resolver.</h2>
+      <p>Uma conversa rápida no WhatsApp já ajuda a entender se e como eu posso te ajudar.</p>
+      <a class="btn btn-light" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
 
 </main>
 
-<footer>
-  <div>© 2026 Angelo Sachet</div>
-  <div data-i18n="footer_made">feito à mão em HTML, CSS e JS</div>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="footer-brand"><strong>Angelo Tech</strong> · Urussanga/SC</p>
+    <ul class="footer-links">
+      <li><a href="https://wa.me/5548984549312" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>(48) 98454-9312</a></li>
+      <li><a href="mailto:sachetangelo@gmail.com">sachetangelo@gmail.com</a></li>
+    </ul>
+    <p class="footer-dev">É dev ou recrutador? <a href="dev.html">Ver portfólio técnico<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="footer-copy">© <span id="ano">2026</span> Angelo Sachet</p>
+  </div>
 </footer>
 
-<script src="portfolio-v2-icons.js"></script>
-<script>
-  // inject flow icons (needs PF_ICONS)
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-icon]').forEach(el => {
-      el.innerHTML = (window.PF_ICONS || {})[el.dataset.icon] || '';
-    });
-  });
-</script>
-<script src="portfolio-v2.js"></script>
+<a class="wa-float" id="wa-float" href="https://wa.me/5548984549312?text=Ol%C3%A1%2C%20Angelo!%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Fale comigo no WhatsApp">
+  <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Fale comigo</span>
+</a>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>

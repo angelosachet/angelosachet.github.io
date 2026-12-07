@@ -1,76 +1,48 @@
-# Angelo Sachet — Portfolio
+# Angelo Tech — site
 
-One-page portfolio. Hand-built HTML, CSS, JS. No build step, no dependencies.
+Site estático no GitHub Pages. HTML, CSS e JS à mão, sem build e sem dependências.
 
-## Deploy no GitHub Pages
+| Página | Para quem | Arquivos |
+| --- | --- | --- |
+| `index.html` → `angelosachet.github.io/` | quem compra serviço (donos de pequenas e médias empresas) | `assets/site.css`, `assets/site.js` |
+| `dev.html` → `angelosachet.github.io/dev.html` | devs e recrutadores (portfólio técnico, linkado no rodapé da página principal) | `portfolio-v2.css`, `portfolio-v2.js`, `portfolio-v2-icons.js` |
 
-1. Crie um repositório chamado `<seu-usuario>.github.io` (ex.: `angelosachet.github.io`).
-2. Faça upload destes arquivos para a raiz do repositório:
-   - `index.html`
-   - `portfolio-v2.css`
-   - `portfolio-v2.js`
-   - `portfolio-v2-icons.js`
-3. Em **Settings → Pages**, selecione branch `main` e pasta `/ (root)`. Salve.
-4. Acesse `https://<seu-usuario>.github.io` em ~1 minuto.
+## Deploy
 
-### Deploy por linha de comando
+Em **Settings → Pages**, branch `main`, pasta `/ (root)`. Cada push na `main` publica em ~1 minuto.
 
-```bash
-git add .
-git commit -m "portfolio"
-git push origin main
-```
+## Página de serviços (`index.html`)
 
-## Estrutura
+Uma página, um objetivo: abrir uma conversa no WhatsApp. Ordem das seções: hero →
+problemas (dor → solução) → projetos → região atendida → como funciona → sobre → FAQ →
+fechamento. O botão flutuante "Fale comigo" some enquanto o botão do hero ou o do
+fechamento estão na tela, para nunca haver dois iguais lado a lado.
 
-- `index.html` — markup
-- `portfolio-v2.css` — estilos (tokens no topo, um bloco por seção)
-- `portfolio-v2.js` — orb de rotas, terminal, i18n PT/EN, tema, GitHub, fluxos
-- `portfolio-v2-icons.js` — ícones das marcas (`PF_ICONS`)
-
-## Como funciona
-
-**O orb é o elemento assinatura.** A esfera não é decoração: suas rotas são caminhos
-reais de requisição dos sistemas do Angelo. A cada ~6 s uma requisição percorre uma
-rota, acende cada chip na ordem, chega ao hub e imprime o trajeto embaixo da esfera.
-Malha de fundo e rotas são camadas separadas — a malha liga vizinhos próximos, a rota
-pode atravessar a esfera.
-
-**Um único momento de carregamento.** As três linhas do título sobem por máscaras, a
-esfera se monta a partir do hub e a primeira requisição parte em ~1,9 s. Depois disso
-nada se move sozinho além do LED de status, do cursor do terminal e do ticker.
-
-**Tema e idioma.** Tudo em custom properties; a primeira visita segue
-`prefers-color-scheme` e `navigator.language`, e a escolha explícita persiste. O
-terminal é escuro nos dois temas, por design.
-
-**Dados honestos.** Os contadores e a faixa de repositórios vêm da API do GitHub, com
-cache de 6 h; sem rede, caem para números estáticos e a faixa não aparece. O uptime é
-calculado a partir de `UPTIME_T0`, com precisão de dias.
-
-## Customização rápida
+### O que trocar e onde
 
 | O quê | Onde |
 | --- | --- |
-| Email | `sachetangelo@gmail.com` em `index.html` e `portfolio-v2.js` |
-| Usuário do GitHub | `angelosachet` em `index.html` e `portfolio-v2.js` |
-| Cor de destaque | `--accent` em `:root` e `html[data-theme="light"]` (`portfolio-v2.css`) |
-| Textos (PT e EN) | objeto `I18N` (`portfolio-v2.js`) — as duas chaves devem existir |
-| Chips e rotas do orb | `ORB_CHIPS` e `ROUTES` (`portfolio-v2.js`) |
-| Stack | objeto `STACK` |
-| Experiência | array `ROLES` |
-| Ticker | objeto `TICKER` |
-| Início do uptime | `UPTIME_T0` |
+| Número do WhatsApp | substitua `5548984549312` em `index.html` (links `wa.me`) e `98454-9312` no rodapé, no JSON-LD (`+55-48-98454-9312`) e em `assets/site.css` (bloco de impressão) |
+| Mensagem pré-escrita de cada botão | parâmetro `?text=` do link, codificado com `encodeURIComponent` |
+| Print real de um projeto | troque o conteúdo do `<figure class="shot">` por `<img src="assets/projetos/NOME.webp" ...>` e apague o selo `Ilustração` (instruções no comentário acima da seção) |
+| Resultado de um projeto | descomente a linha `Resultado` do projeto e escreva o número real |
+| Clientes e depoimentos | modelo comentado acima da seção "Onde eu atendo"; só com autorização e texto real |
+| Foto | troque o `.avatar` (monograma "AS") por `<img class="avatar" ...>` (comentário na seção Sobre) |
+| Cores e fontes | tokens no topo de `assets/site.css`: verde = solução e ação, terracota = dor; `--display` nos títulos, `--sans` no texto |
 
-Para desligar o pulso de requisições sem tocar no resto, use `ROUTES_ON = false`.
+### Decisões
 
-## Acessibilidade
+- Tema claro único. Títulos em Bricolage Grotesque, texto em Geist.
+- Sem stack, terminal, uptime ou termos técnicos na página de serviços: isso ficou no `dev.html`.
+- Funciona sem JS: os links do WhatsApp estão completos no HTML; o JS só esconde o botão flutuante e atualiza o ano.
+- Acessibilidade: contraste ≥ 5:1 em todo texto, alvos de toque ≥ 44px, foco visível, skip link e `prefers-reduced-motion` respeitado.
 
-Contraste AA em todas as superfícies nos dois temas, foco visível em todos os
-controles, skip link, `prefers-reduced-motion` respeitado (o orb fica estático com o
-diagrama de rotas visível), sem scroll horizontal a partir de 390 px e folha de estilo
-para impressão.
+## Portfólio técnico (`dev.html`)
+
+Orb de rotas, terminal, i18n PT/EN, tema claro/escuro e números da API do GitHub. Textos
+no objeto `I18N` de `portfolio-v2.js`; e-mail e usuário do GitHub em `dev.html` e
+`portfolio-v2.js`.
 
 ---
 
-Built in Brazil · 2026
+Feito em Urussanga/SC.
